@@ -1,8 +1,9 @@
 import { Inspector } from "@/Inspector";
 import { UI } from "@/UI";
-import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
+import { OrbitControls, PerspectiveCamera, Sphere } from "@react-three/drei";
 import { Canvas, extend } from "@react-three/fiber";
 import * as THREE from "three/webgpu";
+import { Html } from "./Canvas";
 
 extend(THREE as any);
 
@@ -25,6 +26,16 @@ export default function App() {
         <gridHelper />
 
         <Inspector />
+
+        <Sphere scale={0.2} position={[0, 0, 1]}></Sphere>
+
+        <Html>
+          <iframe
+            className="w-full h-full"
+            src="https://www.threejs.org"
+            // allow="compute-pressure"
+          />
+        </Html>
       </Canvas>
     </>
   );
